@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nitro Market | نیترو مارکت</title>
+    <link href="https://cdn.jsdelivr.net/npm/vazirmatn@33.0.3/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <style>
+        :root {
+            --bg-color: #0f0f11;
+            --card-bg: #1a1a1e;
+            --accent-gold: #ffd700;
+            --text-color: #ffffff;
+            --text-muted: #a0a0a0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* هدر / لوگو */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            background: rgba(26, 26, 30, 0.85);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            object-fit: cover;
+            border: 1px solid var(--accent-gold);
+            display: none; /* اگر عکس لوگو آپلود شد، این بخش ظاهر می‌شود */
+        }
+
+        .logo-text {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .header-buttons {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        /* بنر اصلی */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            background: radial-gradient(circle, rgba(255,215,0,0.05) 0%, rgba(15,15,17,1) 70%);
+        }
+
+        .hero h1 {
+            font-size: 2.3rem;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #ffd700, #ffae00);
+            color: #000;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+        }
+
+        /* محصولات */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: var(--accent-gold);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background-color: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 25px 20px;
+            text-align: center;
+            transition: border-color 0.3s;
+        }
+
+        .product-card:hover {
+            border-color: var(--accent-gold);
+        }
+
+        .product-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .product-card h3 {
+            margin-bottom: 15px;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--accent-gold);
+            border: 1px solid var(--accent-gold);
+            padding: 8px 18px;
+            border-radius: 15px;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--accent-gold);
+            color: #000;
+        }
+
+        .btn-instagram {
+            border-color: #e1306c;
+            color: #e1306c;
+        }
+
+        .btn-instagram:hover {
+            background-color: #e1306c;
+            color: #fff;
+        }
+
+        /* سوالات متداول */
+        .faq-item {
+            background-color: var(--card-bg);
+            margin-bottom: 10px;
+            border-radius: 8px;
+            padding: 15px 20px;
+        }
+
+        .faq-question {
+            font-weight: bold;
+            color: var(--accent-gold);
+            margin-bottom: 5px;
+        }
+
+        .faq-answer {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* فوتر / تماس */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            background-color: var(--card-bg);
+            border-top: 1px solid rgba(255, 215, 0, 0.1);
+            margin-top: 50px;
+        }
+
+        .footer-links a {
+            color: var(--accent-gold);
+            text-decoration: none;
+            margin: 0 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- هدر / لوگو -->
+    <header>
+        <div class="logo-container">
+            <!-- اگر عکس لوگو داری، اسمی مثل logo.png آپلود کن و display رو فعال کن -->
+            <img src="logo.png" alt="Nitro Market Logo" class="logo-img" id="logoImage" onerror="this.style.display='none'">
+            <div class="logo-text">⚡ NITRO MARKET</div>
+        </div>
+        <div class="header-buttons">
+            <a href="https://www.instagram.com/nitro_market.ir?igsh=ZW16Z2QzNThhd2ln" class="btn-secondary btn-instagram" target="_blank">اینستاگرام</a>
+            <a href="https://t.me/hirad_e17" class="btn-secondary" target="_blank">پشتیبانی</a>
+        </div>
+    </header>
+
+    <!-- بنر اصلی -->
+    <section class="hero">
+        <h1>خدمات سریع و باکیفیت تلگرام و ارز دیجیتال</h1>
+        <p>تحویل آنی | بهترین قیمت | پشتیبانی ۲۴ ساعته</p>
+        <a href="#products" class="btn-primary">خرید سریع</a>
+    </section>
+
+    <!-- بخش محصولات -->
+    <div class="container" id="products">
+        <h2 class="section-title">محصولات و خدمات</h2>
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-icon">🚀</div>
+                <h3>Telegram Premium</h3>
+                <a href="https://t.me/Nitro_marketttbot" class="btn-secondary" target="_blank">ثبت سفارش</a>
+            </div>
+            <div class="product-card">
+                <div class="product-icon">⭐</div>
+                <h3>Telegram Stars</h3>
+                <a href="https://t.me/Nitro_marketttbot" class="btn-secondary" target="_blank">ثبت سفارش</a>
+            </div>
+            <div class="product-card">
+                <div class="product-icon">💎</div>
+                <h3>TON</h3>
+                <a href="https://t.me/Nitro_marketttbot" class="btn-secondary" target="_blank">ثبت سفارش</a>
+            </div>
+            <div class="product-card">
+                <div class="product-icon">🌐</div>
+                <h3>VPN High Speed</h3>
+                <a href="https://t.me/Nitro_marketttbot" class="btn-secondary" target="_blank">ثبت سفارش</a>
+            </div>
+            <div class="product-card">
+                <div class="product-icon">🤖</div>
+                <h3>ChatGPT Plus</h3>
+                <a href="https://t.me/Nitro_marketttbot" class="btn-secondary" target="_blank">ثبت سفارش</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- بخش سوالات متداول -->
+    <div class="container">
+        <h2 class="section-title">سوالات متداول</h2>
+        <div class="faq-item">
+            <div class="faq-question">چگونه سفارش خود را ثبت کنم؟</div>
+            <div class="faq-answer">کافیست روی دکمه «ثبت سفارش» محصول مورد نظر کلیک کنید تا به ربات تلگرام متصل شده و سفارش خود را آنلاین نهایی کنید.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">زمان تحویل سفارش‌ها چقدر است؟</div>
+            <div class="faq-answer">تمامی خدمات به‌صورت کاملاً اتوماتیک و در کوتاه‌ترین زمان ممکن (معمولاً بین ۱ تا ۱۰ دقیقه) تحویل داده می‌شوند.</div>
+        </div>
+    </div>
+
+    <!-- فوتر و پشتیبانی -->
+    <footer>
+        <p>Nitro Market | تمامی حقوق محفوظ است</p>
+        <div class="footer-links" style="margin-top: 15px;">
+            <a href="https://t.me/nitro_market" target="_blank">کانال تلگرام</a> | 
+            <a href="https://www.instagram.com/nitro_market.ir?igsh=ZW16Z2QzNThhd2ln" target="_blank">اینستاگرام</a> | 
+            <a href="https://t.me/hirad_e17" target="_blank">پشتیبانی تلگرام</a>
+        </div>
+    </footer>
+
+</body>
+</html>
